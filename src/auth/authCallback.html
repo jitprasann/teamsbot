@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Authentication Complete</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #f5f5f5;
+      color: #333;
+    }
+    .container {
+      text-align: center;
+      padding: 40px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      max-width: 400px;
+    }
+    .icon { font-size: 48px; margin-bottom: 16px; }
+    h1 { font-size: 20px; margin-bottom: 8px; color: #1a1a1a; }
+    p { font-size: 14px; color: #666; margin-bottom: 16px; }
+    .magic-code {
+      display: none;
+      font-size: 32px;
+      font-weight: bold;
+      letter-spacing: 8px;
+      color: #6264a7;
+      background: #f0f0ff;
+      padding: 16px 24px;
+      border-radius: 8px;
+      margin: 16px 0;
+    }
+    .instructions { font-size: 13px; color: #888; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="icon">✅</div>
+    <h1>Authentication Successful</h1>
+    <p>You are now logged in to the BI system.</p>
+
+    <!-- Magic Code (only shown when opened in external browser) -->
+    <div class="magic-code" id="magicCode"></div>
+    <p class="instructions" id="magicInstructions" style="display:none;">
+      Copy this code and paste it back in your Teams chat to complete login.
+    </p>
+
+    <p id="closingMsg">This window will close automatically...</p>
+  </div>
+
+  <script>
+    (function() {
+      // Check if we're inside a Teams Task Module (iframe)
+      const isInTaskModule = window.parent !== window;
+
+      if (isInTaskModule) {
+        // Notify Teams that the task module should close
+        // The Teams JS SDK is loaded via the parent context
+        try {
+          // Try to use microsoftTeams SDK to submit and close
+          if (window.parent && window.parent.postMessage) {
+            // Post message to Teams to close the task module
+            window.parent.postMessage(JSON.stringify({
+              messageType: 'submitTask',
+              result: { authCompleted: true }
+            }), '*');
+          }
+        } catch (e) {
+          console.log('Could not auto-close task module:', e);
+        }
+
+        // Auto-close attempt after 2 seconds
+        setTimeout(function() {
+          try { window.close(); } catch(e) {}
+        }, 2000);
+
+      } else {
+        // External browser flow — show magic code
+        const params = new URLSearchParams(window.location.search);
+        const code = params.get('code');
+        if (code) {
+          document.getElementById('magicCode').style.display = 'block';
+          document.getElementById('magicCode').textContent = code;
+          document.getElementById('magicInstructions').style.display = 'block';
+          document.getElementById('closingMsg').textContent =
+            'Go back to Microsoft Teams and type this code.';
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

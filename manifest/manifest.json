@@ -1,0 +1,65 @@
+{
+    "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.16/MicrosoftTeams.schema.json",
+    "manifestVersion": "1.16",
+    "version": "1.0.0",
+    "id": "{{MICROSOFT_APP_ID}}",
+    "developer": {
+        "name": "BI NLP Bot Developer",
+        "websiteUrl": "https://example.com",
+        "privacyUrl": "https://example.com/privacy",
+        "termsOfUseUrl": "https://example.com/terms"
+    },
+    "name": {
+        "short": "BI Assistant",
+        "full": "BI NLP Assistant Bot"
+    },
+    "description": {
+        "short": "Ask questions about your data in natural language",
+        "full": "A Teams bot that forwards natural language questions to your on-premise BI system's NLP service and returns plain-text answers. Supports 1:1 chat, group chat (@mention), and multi-turn conversations."
+    },
+    "icons": {
+        "color": "color.png",
+        "outline": "outline.png"
+    },
+    "accentColor": "#6264A7",
+    "bots": [
+        {
+            "botId": "{{MICROSOFT_APP_ID}}",
+            "scopes": [
+                "personal",
+                "team",
+                "groupChat"
+            ],
+            "supportsFiles": false,
+            "isNotificationOnly": false,
+            "commandLists": [
+                {
+                    "scopes": [
+                        "personal",
+                        "team",
+                        "groupChat"
+                    ],
+                    "commands": [
+                        {
+                            "title": "Ask a question",
+                            "description": "Ask any data question in natural language"
+                        },
+                        {
+                            "title": "/logout",
+                            "description": "Sign out of the BI system"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "permissions": [
+        "identity",
+        "messageTeamMembers"
+    ],
+    "validDomains": [
+        "*.ngrok.io",
+        "*.ngrok-free.app",
+        "*.devtunnels.ms"
+    ]
+}

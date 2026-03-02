@@ -1,0 +1,32 @@
+{
+  "name": "teams-bi-nlp-bot",
+  "version": "1.0.0",
+  "description": "Microsoft Teams bot that forwards NLP queries to an on-premise BI system",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "nodemon --exec ts-node src/index.ts --ext ts",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@microsoft/teams-ai": "^1.7.4",
+    "axios": "^1.13.6",
+    "botbuilder": "^4.23.3",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "tough-cookie": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.3.3",
+    "@types/tough-cookie": "^4.0.5",
+    "nodemon": "^3.1.14",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
